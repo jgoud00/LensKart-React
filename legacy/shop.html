@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>LensKart - Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            text-align: center;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+        header {
+            background: white;
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        header h1 {
+            letter-spacing: 2px;
+            font-size: 28px;
+        }
+        nav {
+            background: #00aaff;
+            padding: 15px;
+            transition: background 0.4s ease;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: bold;
+            position: relative;
+            padding-bottom: 4px;
+            transition: opacity 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+        .container {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .container h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            text-align: left;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.13);
+        }
+        .card-img-wrapper {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background: #e8f0fe;
+            transition: background 0.4s ease;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .card-img-wrapper img {
+            transform: scale(1.07);
+        }
+        .card-body {
+            padding: 16px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e8f5ff;
+            color: #00aaff;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .card-body h3 {
+            font-size: 17px;
+            color: #222;
+            margin-bottom: 6px;
+            transition: color 0.4s ease;
+        }
+
+        .card-body p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.5;
+            transition: color 0.4s ease;
+        }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-top: 1px solid #f0f0f0;
+            transition: border-color 0.4s ease;
+        }
+
+        .price {
+            color: #00aaff;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        .buy-btn {
+            display: inline-block;
+            background-color: #00aaff;
+            color: white;
+            padding: 8px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .buy-btn:hover {
+            background-color: #0088cc;
+            transform: scale(1.05);
+        }
+        footer {
+            background: #00aaff;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 14px;
+            transition: background 0.4s ease;
+        }
+         body.dark 
+        { 
+            background: #121212; color: #e0e0e0; 
+        }
+
+        body.dark header
+        { 
+            background: #1e1e1e; border-color: #333; 
+        }
+        body.dark nav                
+        {
+             background: #1a1a2e; 
+        }
+        body.dark .container h2      
+        {
+             color: #f0f0f0; 
+        }
+        body.dark .card 
+        { 
+            background: #1e1e1e; border-color: #333; 
+        }
+        body.dark .card-body h3
+        {
+             color: #f0f0f0; 
+        }
+        body.dark .card-body p { 
+            color: #aaa; 
+        }
+        body.dark .card-footer
+        {
+             border-color: #333; 
+        }
+        body.dark footer
+        {
+             background: #1a1a2e; 
+        }
+        .toggle-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #00aaff;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .toggle-btn:hover {
+            background: #0088cc;
+            transform: scale(1.1);
+        }
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>LensKart Shop</h1>
+    </header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="order.html">Order</a>
+    </nav>
+    <div class="container">
+        <h2>Our Collection</h2>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1613205974488-7abfdfeb723c?w=600&auto=format&fit=crop&q=60" alt="Classic Black Frame">
+                </div>
+                <div class="card-body">
+                    <span class="badge">Bestseller</span>
+                    <h3>Classic Black Frame</h3>
+                    <p>Timeless black frame — perfect for every occasion.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="price">$49</span>
+                    <a href="order.html" class="buy-btn">Select Frame</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1764737711260-9661f223d782?w=600&auto=format&fit=crop&q=60" alt="Modern Clear Frame">
+                </div>
+                <div class="card-body">
+                    <span class="badge">New</span>
+                    <h3>Modern Clear Frame</h3>
+                    <p>Transparent design — light, minimal and stylish.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="price">$59</span>
+                    <a href="order.html" class="buy-btn">Select Frame</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1756725519515-a1d8c7a4cdc1?w=600&auto=format&fit=crop&q=60" alt="Premium Metal Frame">
+                </div>
+                <div class="card-body">
+                    <span class="badge">Premium</span>
+                    <h3>Premium Metal Frame</h3>
+                    <p>Lightweight metal build — durable and sophisticated.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="price">$79</span>
+                    <a href="order.html" class="buy-btn">Select Frame</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1674660989545-91b021cf9db1?q=80&w=1129&auto=format&fit=crop" alt="Vintage Round Frame">
+                </div>
+                <div class="card-body">
+                    <span class="badge">Popular</span>
+                    <h3>Vintage Round Frame</h3>
+                    <p>Retro round style — classic look with modern comfort.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="price">$69</span>
+                    <a href="order.html" class="buy-btn">Select Frame</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1755869980879-1cc345f1980c?w=600&auto=format&fit=crop&q=60" alt="Luxury Gold Frame">
+                </div>
+                <div class="card-body">
+                    <span class="badge">Luxury</span>
+                    <h3>Luxury Gold Frame</h3>
+                    <p>Gold-toned metal frame — elegant and eye-catching.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="price">$99</span>
+                    <a href="order.html" class="buy-btn">Select Frame</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1576213740187-4ff9a067f27b?q=80&w=1074&auto=format&fit=crop" alt="Sport Blue Frame">
+                </div>
+                <div class="card-body">
+                    <span class="badge">Sport</span>
+                    <h3>Sport Blue Frame</h3>
+                    <p>Bold blue frame — designed for active lifestyles.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="price">$55</span>
+                    <a href="order.html" class="buy-btn">Select Frame</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://plus.unsplash.com/premium_photo-1734664184720-386b74d23c54?w=600&auto=format&fit=crop&q=60" alt="Slim Rectangle Frame">
+                </div>
+                <div class="card-body">
+                    <span class="badge">Trending</span>
+                    <h3>Slim Rectangle Frame</h3>
+                    <p>Thin rectangular frame — clean professional look.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="price">$65</span>
+                    <a href="order.html" class="buy-btn">Select Frame</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1653881143772-192556864811?q=80&w=880&auto=format&fit=crop" alt="Cat Eye Frame">
+                </div>
+                <div class="card-body">
+                    <span class="badge">New</span>
+                    <h3>Cat Eye Frame</h3>
+                    <p>Bold cat eye design — stylish and expressive.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="price">$72</span>
+                    <a href="order.html" class="buy-btn">Select Frame</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <footer>
+        <p>2026 VisionStyle | All Rights Reserved</p>
+    </footer>
+    <button class="toggle-btn" id="toggleBtn">🌙</button>
+
+    <script>
+
+        const toggleBtn = document.getElementById('toggleBtn');
+
+        toggleBtn.addEventListener('click', function () {
+            document.body.classList.toggle('dark');
+            if (document.body.classList.contains('dark')) {
+                toggleBtn.textContent = '☀️';
+            } else {
+                toggleBtn.textContent = '🌙';
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

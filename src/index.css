@@ -1,0 +1,438 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f7f9fc;
+    color: #333;
+    line-height: 1.6;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+header {
+    background: #fff;
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 2px solid #e5e5e5;
+    animation: fadeInDown 0.8s ease both;
+    transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+header h1 {
+    font-size: 38px;
+    letter-spacing: 2px;
+    color: #2c6bed;
+}
+
+header p {
+    color: #777;
+    margin-top: 6px;
+    animation: fadeIn 1.2s ease both;
+}
+
+nav {
+    background: #2c6bed;
+    padding: 15px;
+    text-align: center;
+    animation: fadeInDown 0.8s ease 0.2s both;
+    transition: background 0.4s ease;
+}
+
+nav a {
+    color: #fff;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 18px;
+    border-radius: 6px;
+    transition: background 0.3s, color 0.3s, opacity 0.3s;
+    position: relative;
+}
+
+nav a:hover, nav a.active {
+    background: #f0a500;
+    color: #fff;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: white;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.hero {
+    background: #eaf1ff;
+    padding: 100px 20px;
+    text-align: center;
+    animation: fadeIn 1s ease 0.3s both;
+    transition: background 0.4s ease;
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin-bottom: 10px;
+    color: #222;
+    animation: fadeInDown 0.9s ease 0.4s both;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #555;
+    animation: fadeInUp 0.9s ease 0.5s both;
+}
+
+.cta-button {
+    display: inline-block;
+    background: #2c6bed;
+    color: white;
+    padding: 14px 32px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 25px;
+    font-weight: bold;
+    font-size: 16px;
+    animation: fadeInUp 0.9s ease 0.6s both;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.cta-button:hover {
+    background: #f0a500;
+    transform: scale(1.05);
+}
+
+.section {
+    padding: 70px 20px;
+    max-width: 800px;
+    margin: 40px auto;
+    text-align: center;
+    background: #fff;
+    border-radius: 10px;
+    animation: fadeInUp 1s ease 0.5s both;
+    transition: background 0.4s ease;
+}
+
+.section h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+    display: inline-block;
+    color: #2c6bed;
+    padding: 6px 16px;
+    border-radius: 6px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.section:hover h2 {
+    background: #f0a500;
+    color: #fff;
+}
+
+.section p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.container {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.container h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    text-align: left;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.4s ease, border-color 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.13);
+}
+
+.card-img-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: #e8f0fe;
+    transition: background 0.4s ease;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.card:hover .card-img-wrapper img {
+    transform: scale(1.07);
+}
+
+.card-body {
+    padding: 16px;
+}
+
+.badge {
+    display: inline-block;
+    background: #e8f5ff;
+    color: #2c6bed;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.card-body h3 {
+    font-size: 17px;
+    color: #222;
+    margin-bottom: 6px;
+    transition: color 0.4s ease;
+}
+
+.card-body p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+    transition: color 0.4s ease;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-top: 1px solid #f0f0f0;
+    transition: border-color 0.4s ease;
+}
+
+.price {
+    color: #2c6bed;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.buy-btn {
+    display: inline-block;
+    background-color: #2c6bed;
+    color: white;
+    padding: 8px 18px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.buy-btn:hover {
+    background-color: #f0a500;
+    transform: scale(1.05);
+}
+
+.form-section {
+    padding: 50px 30px;
+    background: white;
+    max-width: 500px;
+    margin: 40px auto;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.form-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c6bed;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #444;
+    transition: color 0.4s ease;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    outline: none;
+    transition: border 0.3s, box-shadow 0.3s, background 0.4s ease, color 0.4s ease;
+    font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+    border: 1px solid #2c6bed;
+    box-shadow: 0 0 8px rgba(44, 107, 237, 0.3);
+}
+
+button[type="submit"] {
+    margin-top: 25px;
+    padding: 14px;
+    width: 100%;
+    background: #2c6bed;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+button[type="submit"]:hover {
+    background: #f0a500;
+    transform: scale(1.02);
+}
+
+footer {
+    background: #2c6bed;
+    color: #fff;
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+    animation: fadeIn 1s ease 0.8s both;
+    transition: background 0.4s ease;
+}
+
+body.dark {
+    background: #121212;
+    color: #e0e0e0;
+}
+
+body.dark header {
+    background: #1e1e1e;
+    border-color: #333;
+}
+
+body.dark header h1 {
+    color: #f0a500;
+}
+
+body.dark nav {
+    background: #1a1a2e;
+}
+
+body.dark .container h2 {
+    color: #f0f0f0;
+}
+
+body.dark .card {
+    background: #1e1e1e;
+    border-color: #333;
+}
+
+body.dark .card-body h3 {
+    color: #f0f0f0;
+}
+
+body.dark .card-body p {
+    color: #aaa;
+}
+
+body.dark .card-footer {
+    border-color: #333;
+}
+
+body.dark footer {
+    background: #1a1a2e;
+}
+
+body.dark .hero {
+    background: #1e1e1e;
+}
+
+body.dark .hero h2 {
+    color: #f0f0f0;
+}
+
+body.dark .section {
+    background: #1e1e1e;
+}
+
+body.dark .form-section {
+    background: #1e1e1e;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+body.dark input, body.dark select, body.dark textarea {
+    background: #333;
+    color: white;
+    border-color: #555;
+}
+
+body.dark label {
+    color: #ccc;
+}
+
+.toggle-btn {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: #2c6bed;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 13px 22px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.toggle-btn:hover {
+    background: #f0a500;
+    transform: scale(1.1);
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
