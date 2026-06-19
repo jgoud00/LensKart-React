@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-blue: #2c6bed;
+  --color-brand-orange: #f0a500;
+  
+  /* You can define specific variables here if you need custom colors, but we'll stick to standard Tailwind colors where possible */
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 transition-colors duration-300 dark:bg-gray-900 dark:text-gray-200 antialiased font-sans;
+  }
+}
